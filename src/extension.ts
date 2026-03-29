@@ -22,6 +22,8 @@ export function activate(context: vscode.ExtensionContext) {
 
     vscode.window.onDidChangeActiveTextEditor(editor => {
         if (editor) {
+			vscode.window.showInformationMessage("The my-tab-focus-hook freaking extension fuckin' run upon tab switch!");
+
 			const config = vscode.workspace.getConfiguration('tabFocusHook');
 			const command = config.get<string>('command') ?? 'latex-workshop.view';
 

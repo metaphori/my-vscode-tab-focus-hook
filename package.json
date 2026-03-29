@@ -4,12 +4,12 @@
   "description": "",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.80.0"
   },
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
@@ -24,6 +24,14 @@
           "type": "string",
           "default": "latex-workshop.view",
           "description": "Command to run on tab change"
+        },
+        "tabFocusHook.extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [".tex"],
+          "description": "File extensions that trigger the command (include dot, e.g. .tex)"
         }
       }
     }
@@ -45,7 +53,7 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "@types/vscode": "^1.110.0",
+    "@types/vscode": "^1.80.0",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.3",
